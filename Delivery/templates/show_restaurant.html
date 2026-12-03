@@ -1,0 +1,223 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Manage Restaurants</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="show-restaurant-page">
+    <!-- FLOATING LIQUID GLASS ADMIN NAVBAR -->
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <a href="{% url 'index' %}" class="brand">
+          <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+          <span>MealReady</span>
+        </a>
+        <span class="admin-role-pill">Admin Console</span>
+      </div>
+
+      <div class="home-nav-actions">
+        <a href="{% url 'open_add_restaurant' %}" class="home-btn-glass">
+          <i class="fa-solid fa-plus"></i> Add Restaurant
+        </a>
+        <a href="{% url 'index' %}" class="home-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+    </header>
+
+    <!-- BACK BUTTON BELOW HEADER -->
+    <div class="wide-back-row">
+      <button
+        type="button"
+        class="home-btn-glass"
+        style="cursor: pointer;"
+        onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='{% url 'signin' %}'; }"
+      >
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+    </div>
+
+    <!-- RESTAURANT DIRECTORY CONTAINER -->
+    <div class="restaurant-container">
+      <div class="directory-toolbar">
+        <div class="directory-title">
+          <h2>Partner Kitchen Directory</h2>
+          <p>Update restaurant details, manage menus, or remove listings</p>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <form method="GET" class="restaurant-search-form">
+          <input
+            type="text"
+            name="q"
+            placeholder="Search restaurants by name..."
+            value="{{ query }}"
+          />
+          <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+          {% if query %}
+          <a href="{% url 'open_show_restaurant' %}" class="home-btn-glass">
+            Clear
+          </a>
+          {% endif %}
+        </form>
+      </div>
+
+      <!-- RESTAURANT TABLE -->
+      <div class="table-wrapper">
+        <table class="restaurant-table">
+          <thead>
+            <tr>
+              <th>Restaurant Name</th>
+              <th>Picture</th>
+              <th>Cuisine</th>
+              <th>Rating</th>
+              <th>Location</th>
+              <th>Mobile Number</th>
+              <th>Operations</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in restaurantList %}
+            <tr>
+              <td class="restaurant-name-cell">{{ r.name }}</td>
+              <td>
+                <img src="{{ r.picture }}" alt="{{ r.name }}" />
+              </td>
+              <td>
+                <span class="cuisine-pill">{{ r.cuisine }}</span>
+              </td>
+              <td>
+                <span class="rating-badge">
+                  <i class="fa-solid fa-star"></i> {{ r.rating }}
+                </span>
+              </td>
+              <td>{{ r.location }}</td>
+              <td>{{ r.mobile }}</td>
+              <td>
+                <div class="ops-stack">
+                  <a
+                    class="update-btn"
+                    href="{% url 'open_update_restaurant' r.id %}"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i> Update Info
+                  </a>
+
+                  <a class="menu-btn" href="{% url 'open_update_menu' r.id %}">
+                    <i class="fa-solid fa-utensils"></i> Update Menu
+                  </a>
+
+                  <form
+                    method="POST"
+                    action="{% url 'delete_restaurant' r.id %}"
+                    class="delete-restaurant-form"
+                  >
+                    {% csrf_token %}
+                    <button
+                      type="button"
+                      class="delete-btn"
+                      data-restaurant-name="{{ r.name }}"
+                      onclick="openDeleteModal(this)"
+                    >
+                      <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="7" class="no-data">
+                No restaurants found. Click "Add Restaurant" to create your first kitchen!
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- LIQUID GLASS DELETE WARNING MODAL -->
+    <div
+      id="deleteModalBackdrop"
+      class="glass-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="deleteModalTitle"
+    >
+      <div class="glass-modal-card">
+        <div class="modal-warn-ring">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="deleteModalTitle">Delete Restaurant?</h3>
+        <p>
+          You are about to permanently remove
+          <strong id="modalRestaurantName">this restaurant</strong> and all of
+          its menu items. This action cannot be undone.
+        </p>
+
+        <div class="modal-action-row">
+          <button
+            type="button"
+            class="modal-cancel-btn"
+            onclick="closeDeleteModal()"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            id="confirmDeleteBtn"
+            class="modal-confirm-btn"
+          >
+            <i class="fa-solid fa-trash"></i> Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const modalBackdrop = document.getElementById("deleteModalBackdrop");
+      const modalRestaurantName = document.getElementById("modalRestaurantName");
+      const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+      let activeDeleteForm = null;
+
+      function openDeleteModal(button) {
+        activeDeleteForm = button.closest("form");
+        modalRestaurantName.textContent = button.getAttribute("data-restaurant-name");
+        modalBackdrop.classList.add("is-open");
+      }
+
+      function closeDeleteModal() {
+        modalBackdrop.classList.remove("is-open");
+        activeDeleteForm = null;
+      }
+
+      confirmDeleteBtn.addEventListener("click", () => {
+        if (activeDeleteForm) {
+          activeDeleteForm.submit();
+        }
+      });
+
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) {
+          closeDeleteModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+          closeDeleteModal();
+        }
+      });
+    </script>
+  </body>
+</html>

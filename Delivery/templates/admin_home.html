@@ -1,0 +1,88 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Admin Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="admin-page">
+    <!-- FLOATING LIQUID GLASS ADMIN NAVBAR -->
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <a href="{% url 'index' %}" class="brand">
+          <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+          <span>MealReady</span>
+        </a>
+        <span class="admin-role-pill">Admin Console</span>
+      </div>
+
+      <a href="{% url 'index' %}" class="home-btn-glass">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </a>
+    </header>
+
+    <!-- MAIN COMMAND CENTER -->
+    <main class="admin-hub">
+      <div class="admin-hero-banner">
+        <div>
+          <h1>Welcome Back, <span>Admin</span></h1>
+          <p>
+            Onboard partner kitchens, manage live restaurant listings, and
+            update signature menu items in real time.
+          </p>
+        </div>
+
+        <div class="admin-status-badge">
+          <span class="admin-status-dot"></span> Kitchen System Live
+        </div>
+      </div>
+
+      <div class="admin-action-grid">
+        <a href="{% url 'open_add_restaurant' %}" class="admin-action-card">
+          <div class="admin-card-top">
+            <div class="admin-card-icon">
+              <i class="fa-solid fa-store"></i>
+            </div>
+            <span class="admin-card-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+          <h2>Add New Restaurant</h2>
+          <p>
+            Register a new partner restaurant with cuisine tags, ratings,
+            cover photo URL, location, and contact details.
+          </p>
+          <span class="admin-card-cta">
+            Create Kitchen Listing <i class="fa-solid fa-plus"></i>
+          </span>
+        </a>
+
+        <a href="{% url 'open_show_restaurant' %}" class="admin-action-card">
+          <div class="admin-card-top">
+            <div class="admin-card-icon secondary">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <span class="admin-card-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+          <h2>Manage Restaurants &amp; Menus</h2>
+          <p>
+            View all registered restaurants, edit kitchen details, remove
+            listings, or add and delete menu dishes.
+          </p>
+          <span class="admin-card-cta" style="color: #2563eb;">
+            Open Directory &amp; Menus <i class="fa-solid fa-sliders"></i>
+          </span>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

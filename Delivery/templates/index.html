@@ -1,0 +1,440 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Fresh Meals Delivered Fast</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="home-index-page">
+    <!-- FLOATING LIQUID GLASS HEADER -->
+    <header class="home-header">
+      <div class="home-header-inner">
+        <a href="/" class="brand">
+          <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+          <span>MealReady</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#popular">Restaurants</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="open_signin">Menu</a>
+        </nav>
+
+        <div class="home-nav-actions">
+          <a href="open_signup" class="home-btn-glass">Sign up</a>
+          <a href="open_signin" class="home-btn">Log in</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="home-hero">
+      <div>
+        <div class="hero-badge">
+          <i class="fa-solid fa-bolt"></i> Hot &amp; Fresh Delivery in Under 30 Mins
+        </div>
+        <h1>Your Favorite Kitchens, <span>Delivered Fast.</span></h1>
+        <p>
+          Order from iconic restaurants and top-rated local kitchens. Real-time
+          preparation, contactless delivery, and handcrafted flavors at your doorstep.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="open_signin" class="home-btn">
+            Order Now <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#popular" class="home-btn-glass">Explore Restaurants</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <strong>50+</strong>
+            <span>Partner Kitchens</span>
+          </div>
+          <div class="hero-metric">
+            <strong>25 min</strong>
+            <span>Avg. Delivery</span>
+          </div>
+          <div class="hero-metric">
+            <strong>4.9 ★</strong>
+            <span>Customer Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-glass-stage">
+        <img
+          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+          alt="Signature Gourmet Spread"
+        />
+        <div class="hero-floating-pill">
+          <div class="hero-pill-icon">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </div>
+          <div>
+            <strong>Freshly Prepared</strong>
+            <span>Live kitchen dispatch &bull; Free delivery on 1st order</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAVING CATEGORIES -->
+    <section class="categories-section">
+      <div class="category-strip">
+        <a href="open_signin" class="category-chip">🍕 Wood-Fired Pizza</a>
+        <a href="open_signin" class="category-chip">🍔 Gourmet Burgers</a>
+        <a href="open_signin" class="category-chip">🍛 Royal Biryani</a>
+        <a href="open_signin" class="category-chip">🍗 Crispy Fried Chicken</a>
+        <a href="open_signin" class="category-chip">🥗 Healthy Subs &amp; Bowls</a>
+        <a href="open_signin" class="category-chip">🥘 South Indian Tiffins</a>
+        <a href="open_signin" class="category-chip">☕ Artisan Coffee &amp; Desserts</a>
+      </div>
+    </section>
+
+    <!-- LEFT-TO-RIGHT AUTO-SCROLLING FAMOUS RESTAURANTS -->
+    <section class="restaurants-showcase" id="popular">
+      <div class="section-header">
+        <div>
+          <h2>Famous Restaurants Near You</h2>
+          <p>Hover any card to pause &bull; Click to browse full menu</p>
+        </div>
+        <a href="open_signin" class="home-btn-glass">View All</a>
+      </div>
+
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <!-- SET 1: 8 FAMOUS RESTAURANTS -->
+          <a href="open_signin" class="card">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80"
+                alt="Domino's Pizza"
+              />
+              <span class="card-time-pill">22 min</span>
+              <span class="card-offer-tag">30% OFF</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Domino's Pizza</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+              </div>
+              <p class="card-cuisine">Cheese Burst Pizza &bull; Garlic Bread &bull; Pasta</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+                alt="McDonald's"
+              />
+              <span class="card-time-pill">18 min</span>
+              <span class="card-offer-tag">FREE FRIES</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>McDonald's</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.6</span>
+              </div>
+              <p class="card-cuisine">Classic Burgers &bull; McFlurry &bull; Crispy Fries</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
+                alt="Paradise Biryani"
+              />
+              <span class="card-time-pill">28 min</span>
+              <span class="card-offer-tag">BESTSELLER</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Paradise Biryani</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+              </div>
+              <p class="card-cuisine">Hyderabadi Dum Biryani &bull; Kebabs &bull; Haleem</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80"
+                alt="KFC"
+              />
+              <span class="card-time-pill">20 min</span>
+              <span class="card-offer-tag">20% OFF</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>KFC</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.7</span>
+              </div>
+              <p class="card-cuisine">Hot &amp; Crispy Bucket &bull; Zinger Box &bull; Wings</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+                alt="Burger King"
+              />
+              <span class="card-time-pill">24 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Burger King</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.6</span>
+              </div>
+              <p class="card-cuisine">Flame-Grilled Whopper &bull; Peri Peri Fries</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=800&q=80"
+                alt="Subway"
+              />
+              <span class="card-time-pill">16 min</span>
+              <span class="card-offer-tag">HEALTHY</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Subway</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.7</span>
+              </div>
+              <p class="card-cuisine">Fresh Footlong Subs &bull; Wraps &bull; Protein Salads</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80"
+                alt="Saravana Bhavan"
+              />
+              <span class="card-time-pill">20 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Saravana Bhavan</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+              </div>
+              <p class="card-cuisine">Ghee Roast Dosa &bull; Idli Sambar &bull; Filter Coffee</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+                alt="Starbucks"
+              />
+              <span class="card-time-pill">15 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Starbucks</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+              </div>
+              <p class="card-cuisine">Java Chip Frappuccino &bull; Croissants &bull; Cold Brew</p>
+            </div>
+          </a>
+
+          <!-- SET 2: DUPLICATE FOR SEAMLESS INFINITE LEFT-TO-RIGHT LOOP -->
+          <a href="open_signin" class="card" aria-hidden="true">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80"
+                alt="Domino's Pizza"
+              />
+              <span class="card-time-pill">22 min</span>
+              <span class="card-offer-tag">30% OFF</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Domino's Pizza</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+              </div>
+              <p class="card-cuisine">Cheese Burst Pizza &bull; Garlic Bread &bull; Pasta</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card" aria-hidden="true">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+                alt="McDonald's"
+              />
+              <span class="card-time-pill">18 min</span>
+              <span class="card-offer-tag">FREE FRIES</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>McDonald's</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.6</span>
+              </div>
+              <p class="card-cuisine">Classic Burgers &bull; McFlurry &bull; Crispy Fries</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card" aria-hidden="true">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
+                alt="Paradise Biryani"
+              />
+              <span class="card-time-pill">28 min</span>
+              <span class="card-offer-tag">BESTSELLER</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Paradise Biryani</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+              </div>
+              <p class="card-cuisine">Hyderabadi Dum Biryani &bull; Kebabs &bull; Haleem</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card" aria-hidden="true">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80"
+                alt="KFC"
+              />
+              <span class="card-time-pill">20 min</span>
+              <span class="card-offer-tag">20% OFF</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>KFC</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.7</span>
+              </div>
+              <p class="card-cuisine">Hot &amp; Crispy Bucket &bull; Zinger Box &bull; Wings</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card" aria-hidden="true">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+                alt="Burger King"
+              />
+              <span class="card-time-pill">24 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Burger King</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.6</span>
+              </div>
+              <p class="card-cuisine">Flame-Grilled Whopper &bull; Peri Peri Fries</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card" aria-hidden="true">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=800&q=80"
+                alt="Subway"
+              />
+              <span class="card-time-pill">16 min</span>
+              <span class="card-offer-tag">HEALTHY</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Subway</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.7</span>
+              </div>
+              <p class="card-cuisine">Fresh Footlong Subs &bull; Wraps &bull; Protein Salads</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card" aria-hidden="true">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80"
+                alt="Saravana Bhavan"
+              />
+              <span class="card-time-pill">20 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Saravana Bhavan</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+              </div>
+              <p class="card-cuisine">Ghee Roast Dosa &bull; Idli Sambar &bull; Filter Coffee</p>
+            </div>
+          </a>
+
+          <a href="open_signin" class="card" aria-hidden="true">
+            <div class="card-media">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+                alt="Starbucks"
+              />
+              <span class="card-time-pill">15 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Starbucks</h3>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+              </div>
+              <p class="card-cuisine">Java Chip Frappuccino &bull; Croissants &bull; Cold Brew</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="steps-section" id="how-it-works">
+      <div class="section-header" style="width: 100%;">
+        <div>
+          <h2>How MealReady Works</h2>
+          <p>Three effortless steps from craving to doorstep</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon"><i class="fa-solid fa-utensils"></i></div>
+          <h3>1. Pick Your Kitchen</h3>
+          <p>Browse verified top-rated restaurants and explore freshly updated menus.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+          <h3>2. Customize &amp; Checkout</h3>
+          <p>Add dishes to your glass cart, review live totals, and check out in seconds.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <h3>3. Fast Doorstep Delivery</h3>
+          <p>Our riders deliver piping-hot meals straight to your door right on schedule.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2026 MealReady. All Rights Reserved.</p>
+      <div class="socials">
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </footer>
+  </body>
+</html>

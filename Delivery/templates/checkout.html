@@ -1,0 +1,206 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Secure Checkout</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="checkout-page">
+    <!-- FLOATING LIQUID GLASS CUSTOMER NAVBAR -->
+    <header class="home-header">
+      <div class="home-header-inner">
+        <div class="admin-topbar-left">
+          <a href="{% url 'customer_home' username %}" class="brand">
+            <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+            <span>MealReady</span>
+          </a>
+          <span class="customer-user-pill">
+            <i class="fa-solid fa-user"></i> {{ username }}
+          </span>
+        </div>
+
+        <div class="home-nav-actions">
+          <a href="{% url 'show_cart' username %}" class="home-btn-glass">
+            <i class="fa-solid fa-bag-shopping"></i> Cart
+          </a>
+          <a href="{% url 'index' %}" class="home-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- BACK BUTTON BELOW HEADER -->
+    <div class="page-back-row">
+      <a href="{% url 'show_cart' username %}" class="home-btn-glass">
+        <i class="fa-solid fa-arrow-left"></i> Back to Cart
+      </a>
+    </div>
+
+    {% if error %}
+    <!-- EMPTY CHECKOUT STATE -->
+    <div class="empty-checkout-card">
+      <div class="fail-icon-ring" style="background: rgba(255, 90, 31, 0.12); border-color: rgba(255, 90, 31, 0.25); color: var(--primary);">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+      <h2>Your Cart is Empty</h2>
+      <p>Browse restaurants and add some delicious food to your cart before checking out!</p>
+      <a
+        href="{% url 'customer_home' username %}"
+        class="home-btn"
+        style="display: inline-flex;"
+      >
+        <i class="fa-solid fa-utensils"></i> Browse Restaurants
+      </a>
+    </div>
+    {% else %}
+
+    <!-- MAIN CHECKOUT WORKSPACE -->
+    <main class="checkout-shell">
+      <!-- LEFT: ITEMS & DELIVERY ADDRESS -->
+      <section class="checkout-panel">
+        <div class="cart-panel-header">
+          <div>
+            <h2>Checkout &amp; Delivery</h2>
+            <p class="cart-panel-sub">
+              Confirm your dishes and enter where we should deliver, <strong>{{ username }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="checkout-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for cart_item in cart_items %}
+              <tr>
+                <td class="restaurant-name-cell">{{ cart_item.item.name }}</td>
+                <td>
+                  <span class="cart-qty-pill">{{ cart_item.quantity }}</span>
+                </td>
+                <td class="menu-price-cell">₹{{ cart_item.total_price }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="address-box">
+          <label for="address">
+            <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i>
+            Delivery Address
+          </label>
+          <textarea
+            id="address"
+            placeholder="Enter your complete delivery address (Flat/House No., Street, Landmark, City)"
+            required
+          ></textarea>
+          <div id="addressWarn" class="address-warn">
+            <i class="fa-solid fa-circle-exclamation"></i> Please enter your delivery address before proceeding to payment.
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: RAZORPAY PAYMENT CARD -->
+      <aside class="payment-glass-card">
+        <h3>Payment Summary</h3>
+        <p class="cart-panel-sub" style="margin-bottom: 16px;">
+          100% encrypted checkout via Razorpay
+        </p>
+
+        <div class="summary-row">
+          <span>Order Subtotal</span>
+          <strong>₹{{ total_price }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Partner Fee</span>
+          <strong style="color: #15803d;">FREE</strong>
+        </div>
+
+        <div class="summary-total-row">
+          <span>Grand Total</span>
+          <span>₹{{ total_price }}</span>
+        </div>
+
+        <button id="rzp-button" type="button" class="pay-btn">
+          <i class="fa-solid fa-shield-halved"></i> Pay ₹{{ total_price }} with Razorpay
+        </button>
+
+        <p class="razorpay-trust-note">
+          <i class="fa-solid fa-lock"></i> UPI, Cards, NetBanking &amp; Wallets supported
+        </p>
+      </aside>
+    </main>
+
+    <script>
+      const rzpBtn = document.getElementById("rzp-button");
+      const addressInput = document.getElementById("address");
+      const addressWarn = document.getElementById("addressWarn");
+
+      if (rzpBtn) {
+        const amountInPaise = Math.round(parseFloat("{{ total_price }}") * 100);
+
+        const options = {
+          key: "{{ razorpay_key_id }}",
+          amount: amountInPaise,
+          currency: "INR",
+          name: "MealReady",
+          description: "Food Order Payment",
+          order_id: "{{ order_id }}",
+          handler: function (response) {
+            window.location.href = "{% url 'orders' username %}";
+          },
+          prefill: {
+            name: "{{ username }}",
+            email: "customer@mealready.com",
+            contact: "8899882277",
+          },
+          theme: {
+            color: "#ff5a1f",
+          },
+        };
+
+        const rzp = new Razorpay(options);
+
+        rzpBtn.onclick = function (e) {
+          e.preventDefault();
+          const address = addressInput.value.trim();
+
+          if (!address) {
+            addressWarn.style.display = "block";
+            addressInput.focus();
+            return;
+          }
+
+          addressWarn.style.display = "none";
+
+          fetch("{% url 'save_address' %}", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": "{{ csrf_token }}",
+            },
+            body: JSON.stringify({ address: address }),
+          }).then(() => {
+            rzp.open();
+          });
+        };
+      }
+    </script>
+    {% endif %}
+  </body>
+</html>

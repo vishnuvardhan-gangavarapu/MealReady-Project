@@ -1,0 +1,199 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | {{ restaurant.name }} Menu</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="customer-menu">
+    <!-- FLOATING LIQUID GLASS CUSTOMER NAVBAR -->
+    <header class="home-header">
+      <div class="home-header-inner">
+        <div class="admin-topbar-left">
+          <a href="{% url 'customer_home' username %}" class="brand">
+            <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+            <span>MealReady</span>
+          </a>
+          <span class="customer-user-pill">
+            <i class="fa-solid fa-user"></i> {{ username }}
+          </span>
+        </div>
+
+        <div class="home-nav-actions">
+          <a href="{% url 'show_cart' username %}" class="home-btn-glass">
+            <i class="fa-solid fa-bag-shopping"></i> Go to Cart
+          </a>
+          <a href="{% url 'index' %}" class="home-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- BACK BUTTON BELOW HEADER -->
+    <div class="page-back-row">
+      <a href="{% url 'customer_home' username %}" class="home-btn-glass">
+        <i class="fa-solid fa-arrow-left"></i> Back to Restaurants
+      </a>
+    </div>
+
+    <!-- MAIN MENU WORKSPACE -->
+    <main class="menu-shell">
+      <!-- RESTAURANT SPOTLIGHT BANNER + SEARCH -->
+      <div class="restaurant-banner-card">
+        <div class="restaurant-banner-info">
+          {% if restaurant.picture %}
+          <img
+            src="{{ restaurant.picture }}"
+            alt="{{ restaurant.name }}"
+            class="restaurant-banner-thumb"
+          />
+          {% endif %}
+          <div class="restaurant-banner-copy">
+            <h1>{{ restaurant.name }}</h1>
+            <div class="restaurant-banner-meta">
+              <span class="rating-badge">
+                <i class="fa-solid fa-star"></i> {{ restaurant.rating }}
+              </span>
+              <span><i class="fa-solid fa-utensils"></i> {{ restaurant.cuisine }}</span>
+              {% if restaurant.location %}
+              <span>&bull; <i class="fa-solid fa-location-dot"></i> {{ restaurant.location }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <form method="GET" class="customer-search-form">
+          <input
+            type="text"
+            name="q"
+            placeholder="Search dishes in {{ restaurant.name }}..."
+            value="{{ request.GET.q }}"
+          />
+          <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+          {% if request.GET.q %}
+          <a
+            href="{% url 'view_menu' restaurant.id username %}"
+            class="home-btn-glass"
+          >
+            Clear
+          </a>
+          {% endif %}
+        </form>
+      </div>
+
+      <!-- LIQUID GLASS DISH CARD GRID -->
+      <div class="dish-grid">
+        {% if itemList %}
+          {% for item in itemList %}
+          <article class="dish-card">
+            <div class="dish-media">
+              <img
+                src="{{ item.picture|default:restaurant.picture }}"
+                alt="{{ item.name }}"
+                loading="lazy"
+              />
+              <div class="dish-badges-overlay">
+                {% if item.vegetarian %}
+                <span class="dish-diet-pill">🟢 Veg</span>
+                {% endif %}
+                {% if item.non_vegetarian %}
+                <span class="dish-diet-pill">🔴 Non-Veg</span>
+                {% endif %}
+                {% if item.soup %}
+                <span class="dish-diet-pill">🥣 Soup</span>
+                {% endif %}
+                {% if item.other %}
+                <span class="dish-diet-pill">🧆 Other</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="dish-body">
+              <div class="dish-title-row">
+                <h3>{{ item.name }}</h3>
+                <span class="dish-price-tag">₹{{ item.price }}</span>
+              </div>
+
+              <p class="dish-desc">{{ item.description }}</p>
+
+              <form
+                method="POST"
+                action="{% url 'add_to_cart' item.id username %}"
+                class="add-cart-form"
+              >
+                {% csrf_token %}
+                <div class="qty-stepper">
+                  <button
+                    type="button"
+                    class="qty-step-btn"
+                    aria-label="Decrease quantity"
+                    onclick="changeQty(this, -1)"
+                  >
+                    &minus;
+                  </button>
+                  <input
+                    type="number"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    max="20"
+                    class="qty-input"
+                  />
+                  <button
+                    type="button"
+                    class="qty-step-btn"
+                    aria-label="Increase quantity"
+                    onclick="changeQty(this, 1)"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button type="submit" class="add-cart-btn">
+                  <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                </button>
+              </form>
+            </div>
+          </article>
+          {% endfor %}
+        {% else %}
+          <div class="empty-glass-state">
+            <h3>No Menu Items Found</h3>
+            <p>
+              No dishes matched your search in {{ restaurant.name }}. Try
+              clearing the filter to explore the full menu.
+            </p>
+            {% if request.GET.q %}
+            <a
+              href="{% url 'view_menu' restaurant.id username %}"
+              class="home-btn"
+              style="display: inline-flex;"
+            >
+              Show Full Menu
+            </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </main>
+
+    <script>
+      function changeQty(btn, delta) {
+        const input = btn.parentElement.querySelector(".qty-input");
+        const current = parseInt(input.value, 10) || 1;
+        const next = Math.max(1, Math.min(20, current + delta));
+        input.value = next;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,204 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Add New Restaurant</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="add-restaurant-page">
+    <!-- FLOATING LIQUID GLASS ADMIN NAVBAR -->
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <a href="{% url 'index' %}" class="brand">
+          <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+          <span>MealReady</span>
+        </a>
+        <span class="admin-role-pill">Admin Console</span>
+      </div>
+
+      <div class="home-nav-actions">
+        <a href="{% url 'open_show_restaurant' %}" class="home-btn-glass">
+          <i class="fa-solid fa-store"></i> All Restaurants
+        </a>
+        <a href="{% url 'index' %}" class="home-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+    </header>
+
+    <!-- BACK BUTTON BELOW HEADER -->
+    <div class="page-back-row">
+      <button
+        type="button"
+        class="home-btn-glass"
+        style="cursor: pointer;"
+        onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='{% url 'open_show_restaurant' %}'; }"
+      >
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+    </div>
+
+    <!-- ADD RESTAURANT LIQUID GLASS FORM -->
+    <div class="add-restaurant-container">
+      <div class="form-header-row">
+        <div>
+          <h3>Add New Restaurant</h3>
+          <p class="form-header-sub">
+            Register a partner kitchen to appear in the customer directory
+          </p>
+        </div>
+      </div>
+
+      <div id="formError" class="error-box"></div>
+
+      {% if error %}
+      <p class="error-msg">
+        <i class="fa-solid fa-circle-exclamation"></i> {{ error }}
+      </p>
+      {% endif %}
+
+      <form id="restaurantForm" action="{% url 'add_restaurant' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="name">Restaurant Name</label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              placeholder="e.g. Paradise Biryani"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="cuisine">Cuisine Type</label>
+            <input
+              id="cuisine"
+              type="text"
+              name="cuisine"
+              placeholder="e.g. Hyderabadi, North Indian"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="picture">Cover Image URL</label>
+          <input
+            id="picture"
+            type="url"
+            name="picture"
+            placeholder="https://images.unsplash.com/..."
+            required
+          />
+        </div>
+
+        <div id="previewBox" class="image-preview-box">
+          <img id="previewImg" src="" alt="Restaurant Cover Preview" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="rating">Initial Rating (0 – 5)</label>
+            <input
+              id="rating"
+              type="number"
+              name="rating"
+              min="0"
+              max="5"
+              step="0.1"
+              placeholder="4.8"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Contact Mobile (10 digits)</label>
+            <input
+              id="mobile"
+              type="tel"
+              name="mobile"
+              pattern="[0-9]{10}"
+              title="Enter a valid 10-digit mobile number"
+              placeholder="9876543210"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Kitchen Location / Area</label>
+          <input
+            id="location"
+            type="text"
+            name="location"
+            placeholder="e.g. Jubilee Hills, Hyderabad"
+            required
+          />
+        </div>
+
+        <button type="submit">
+          <i class="fa-solid fa-plus"></i> Add Restaurant
+        </button>
+      </form>
+
+      {% if success %}
+      <div class="success-banner">
+        <p class="success-msg">
+          <i class="fa-solid fa-circle-check"></i> Restaurant added successfully!
+        </p>
+        <a href="{% url 'open_show_restaurant' %}" class="admin-btn">
+          View All Restaurants <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    <script>
+      const form = document.getElementById("restaurantForm");
+      const errorBox = document.getElementById("formError");
+      const pictureInput = document.getElementById("picture");
+      const previewBox = document.getElementById("previewBox");
+      const previewImg = document.getElementById("previewImg");
+
+      pictureInput.addEventListener("input", () => {
+        const url = pictureInput.value.trim();
+        if (url.startsWith("http")) {
+          previewImg.src = url;
+          previewBox.style.display = "block";
+        } else {
+          previewBox.style.display = "none";
+        }
+      });
+
+      previewImg.addEventListener("error", () => {
+        previewBox.style.display = "none";
+      });
+
+      form.addEventListener("submit", function (e) {
+        const inputs = form.querySelectorAll("input");
+        let emptyField = false;
+        inputs.forEach((input) => {
+          if (input.value.trim() === "") {
+            emptyField = true;
+          }
+        });
+
+        if (emptyField) {
+          e.preventDefault();
+          errorBox.innerText = "Please fill all restaurant details.";
+          errorBox.style.display = "block";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Explore Kitchens</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="customer-home">
+    <!-- FLOATING LIQUID GLASS CUSTOMER NAVBAR -->
+    <header class="home-header">
+      <div class="home-header-inner">
+        <div class="admin-topbar-left">
+          <a href="{% url 'customer_home' username %}" class="brand">
+            <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+            <span>MealReady</span>
+          </a>
+          <span class="customer-user-pill">
+            <i class="fa-solid fa-user"></i> {{ username }}
+          </span>
+        </div>
+
+        <div class="home-nav-actions">
+          <a href="{% url 'show_cart' username %}" class="home-btn-glass">
+            <i class="fa-solid fa-bag-shopping"></i> My Cart
+          </a>
+          <a href="{% url 'index' %}" class="home-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CUSTOMER DIRECTORY -->
+    <main class="customer-shell">
+      <div class="customer-hero-bar">
+        <div class="customer-hero-copy">
+          <h1>Welcome, <span>{{ username }}</span></h1>
+          <p>Discover curated kitchens &amp; order hot meals delivered fast</p>
+        </div>
+
+        <form method="get" class="customer-search-form">
+          <input
+            type="text"
+            name="q"
+            placeholder="Search restaurants by name..."
+            value="{{ request.GET.q }}"
+          />
+          <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+          {% if request.GET.q %}
+          <a href="{% url 'customer_home' username %}" class="home-btn-glass">
+            Clear
+          </a>
+          {% endif %}
+        </form>
+      </div>
+
+      <!-- LIQUID GLASS RESTAURANT GRID -->
+      <div class="customer-restaurant-grid">
+        {% if restaurantList %}
+          {% for r in restaurantList %}
+          <article class="cust-rest-card">
+            <div class="cust-rest-media">
+              <img src="{{ r.picture }}" alt="{{ r.name }}" loading="lazy" />
+              <span class="cust-rest-rating">
+                <i class="fa-solid fa-star"></i> {{ r.rating }}
+              </span>
+            </div>
+
+            <div class="cust-rest-body">
+              <h3>{{ r.name }}</h3>
+              <p class="cust-rest-meta">
+                <span><i class="fa-solid fa-utensils"></i> {{ r.cuisine }}</span>
+                {% if r.location %}
+                <span>&bull; <i class="fa-solid fa-location-dot"></i> {{ r.location }}</span>
+                {% endif %}
+              </p>
+
+              <div class="cust-rest-actions">
+                <a href="tel:{{ r.mobile }}" class="call-pill-btn">
+                  <i class="fa-solid fa-phone"></i> Call
+                </a>
+                <a
+                  href="{% url 'view_menu' r.id username %}"
+                  class="view-menu-pill-btn"
+                >
+                  View Menu <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        {% else %}
+          <div class="empty-glass-state">
+            <h3>No Restaurants Found</h3>
+            <p>
+              We couldn't find any kitchens matching your search. Try another
+              name or browse all available restaurants.
+            </p>
+            {% if request.GET.q %}
+            <a
+              href="{% url 'customer_home' username %}"
+              class="home-btn"
+              style="display: inline-flex;"
+            >
+              Show All Restaurants
+            </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </main>
+  </body>
+</html>

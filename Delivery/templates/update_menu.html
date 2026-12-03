@@ -1,0 +1,312 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | {{ restaurant.name }} Menu</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="update-menu-page">
+    <!-- FLOATING LIQUID GLASS ADMIN NAVBAR -->
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <a href="{% url 'index' %}" class="brand">
+          <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+          <span>MealReady</span>
+        </a>
+        <span class="admin-role-pill">Admin Console</span>
+      </div>
+
+      <div class="home-nav-actions">
+        <a href="{% url 'open_show_restaurant' %}" class="home-btn-glass">
+          <i class="fa-solid fa-store"></i> All Restaurants
+        </a>
+        <a href="{% url 'index' %}" class="home-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+    </header>
+
+    <!-- BACK BUTTON BELOW HEADER -->
+    <div class="page-back-row">
+      <a href="{% url 'open_show_restaurant' %}" class="home-btn-glass">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </a>
+    </div>
+
+    <!-- SPLIT MENU WORKSPACE -->
+    <div class="menu-page">
+      <!-- LEFT: LIVE MENU ITEMS TABLE -->
+      <div class="menu-table-section">
+        <h2>{{ restaurant.name }} &mdash; Menu</h2>
+        <p class="menu-section-sub">
+          Search, review, or remove active dishes from this kitchen
+        </p>
+
+        {% if messages %}
+        <div class="menu-messages">
+          {% for message in messages %}
+          <p class="menu-message {{ message.tags }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="menu-search-bar">
+          <form method="GET">
+            <input
+              type="text"
+              name="q"
+              placeholder="Search dishes by name..."
+              value="{{ query }}"
+            />
+            <button type="submit">
+              <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+            {% if query %}
+            <a href="{% url 'open_update_menu' restaurant.id %}" class="home-btn-glass">
+              Clear
+            </a>
+            {% endif %}
+          </form>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="menu-admin-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Picture</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for item in itemList %}
+              <tr>
+                <td class="restaurant-name-cell">{{ item.name }}</td>
+                <td>
+                  <img src="{{ item.picture }}" alt="{{ item.name }}" />
+                </td>
+                <td class="menu-desc-cell">{{ item.description }}</td>
+                <td class="menu-price-cell">₹{{ item.price }}</td>
+                <td>
+                  <div class="cat-badge-group">
+                    {% if item.vegetarian %}
+                    <span class="cat-pill">🟢 Veg</span>
+                    {% endif %}
+                    {% if item.non_vegetarian %}
+                    <span class="cat-pill">🔴 Non-Veg</span>
+                    {% endif %}
+                    {% if item.soup %}
+                    <span class="cat-pill">🥣 Soup</span>
+                    {% endif %}
+                    {% if item.other %}
+                    <span class="cat-pill">🧆 Other</span>
+                    {% endif %}
+                  </div>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="delete-btn"
+                    style="max-width: 110px;"
+                    data-item-name="{{ item.name }}"
+                    data-delete-url="{% url 'delete_menu_item' item.id restaurant.id %}"
+                    onclick="openMenuDeleteModal(this)"
+                  >
+                    <i class="fa-solid fa-trash"></i> Delete
+                  </button>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6" class="no-data">
+                  No menu items found. Add your first dish on the right!
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT: ADD MENU ITEM LIQUID GLASS FORM -->
+      <div class="menu-form-section">
+        <h2>Add Menu Item</h2>
+        <p class="menu-section-sub">Publish a new dish to {{ restaurant.name }}</p>
+
+        <form action="{% url 'update_menu' restaurant.id %}" method="post">
+          {% csrf_token %}
+
+          <div class="form-group">
+            <label for="itemName">Dish Name</label>
+            <input
+              id="itemName"
+              type="text"
+              name="name"
+              placeholder="e.g. Hyderabadi Chicken Dum Biryani"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="itemDesc">Description</label>
+            <textarea
+              id="itemDesc"
+              name="description"
+              placeholder="Aromatic basmati rice slow-cooked with saffron & spices..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="itemPrice">Price (₹)</label>
+            <input
+              id="itemPrice"
+              type="number"
+              step="0.01"
+              min="1"
+              name="price"
+              placeholder="299.00"
+              required
+            />
+          </div>
+
+          <label>Food Category</label>
+          <div class="category-checkbox-grid">
+            <label class="category-check-pill">
+              <input type="checkbox" name="vegetarian" /> 🟢 Veg
+            </label>
+            <label class="category-check-pill">
+              <input type="checkbox" name="non_vegetarian" /> 🔴 Non-Veg
+            </label>
+            <label class="category-check-pill">
+              <input type="checkbox" name="soup" /> 🥣 Soup
+            </label>
+            <label class="category-check-pill">
+              <input type="checkbox" name="other" /> 🧆 Other
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="itemPicture">Dish Image URL</label>
+            <input
+              id="itemPicture"
+              type="url"
+              name="picture"
+              placeholder="https://images.unsplash.com/..."
+            />
+          </div>
+
+          <div id="dishPreviewBox" class="image-preview-box">
+            <img id="dishPreviewImg" src="" alt="Dish Preview" />
+          </div>
+
+          <button type="submit">
+            <i class="fa-solid fa-plus"></i> Add Dish to Menu
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- LIQUID GLASS DELETE DISH WARNING MODAL -->
+    <div
+      id="menuDeleteModalBackdrop"
+      class="glass-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="menuDeleteModalTitle"
+    >
+      <div class="glass-modal-card">
+        <div class="modal-warn-ring">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="menuDeleteModalTitle">Delete Menu Item?</h3>
+        <p>
+          You are about to permanently remove
+          <strong id="modalMenuItemName">this dish</strong> from
+          <strong>{{ restaurant.name }}</strong>. This action cannot be undone.
+        </p>
+
+        <div class="modal-action-row">
+          <button
+            type="button"
+            class="modal-cancel-btn"
+            onclick="closeMenuDeleteModal()"
+          >
+            Cancel
+          </button>
+          <a
+            id="confirmMenuDeleteLink"
+            href="#"
+            class="modal-confirm-btn"
+            style="text-decoration: none;"
+          >
+            <i class="fa-solid fa-trash"></i> Confirm
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Live Dish Image Preview
+      const dishPicInput = document.getElementById("itemPicture");
+      const dishPreviewBox = document.getElementById("dishPreviewBox");
+      const dishPreviewImg = document.getElementById("dishPreviewImg");
+
+      dishPicInput.addEventListener("input", () => {
+        const url = dishPicInput.value.trim();
+        if (url.startsWith("http")) {
+          dishPreviewImg.src = url;
+          dishPreviewBox.style.display = "block";
+        } else {
+          dishPreviewBox.style.display = "none";
+        }
+      });
+
+      dishPreviewImg.addEventListener("error", () => {
+        dishPreviewBox.style.display = "none";
+      });
+
+      // Liquid Glass Delete Modal Controls
+      const menuModalBackdrop = document.getElementById("menuDeleteModalBackdrop");
+      const modalMenuItemName = document.getElementById("modalMenuItemName");
+      const confirmMenuDeleteLink = document.getElementById("confirmMenuDeleteLink");
+
+      function openMenuDeleteModal(button) {
+        modalMenuItemName.textContent = button.getAttribute("data-item-name");
+        confirmMenuDeleteLink.setAttribute(
+          "href",
+          button.getAttribute("data-delete-url")
+        );
+        menuModalBackdrop.classList.add("is-open");
+      }
+
+      function closeMenuDeleteModal() {
+        menuModalBackdrop.classList.remove("is-open");
+        confirmMenuDeleteLink.setAttribute("href", "#");
+      }
+
+      menuModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === menuModalBackdrop) {
+          closeMenuDeleteModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menuModalBackdrop.classList.contains("is-open")) {
+          closeMenuDeleteModal();
+        }
+      });
+    </script>
+  </body>
+</html>

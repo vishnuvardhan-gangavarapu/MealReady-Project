@@ -1,0 +1,119 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Create Account</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="auth-page">
+    <a href="{% url 'index' %}" class="auth-back-pill">
+      <i class="fa-solid fa-arrow-left"></i> Home
+    </a>
+
+    <div class="auth-container signup-wide">
+      <div class="auth-brand-header">
+        <div class="auth-logo-badge">
+          <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+        </div>
+        <h3>MealReady</h3>
+        <p class="auth-subtitle">Create your account for fast doorstep delivery</p>
+      </div>
+
+      <form action="{% url 'signup' %}" method="post">
+        {% csrf_token %}
+
+        <div class="auth-grid-2">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              placeholder="Enter Full Name Here"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              placeholder="Enter Username Here"
+              autocomplete="username"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input
+              id="mobile"
+              type="tel"
+              name="mobile"
+              placeholder="Enter Your Mobile Number"
+              pattern="[0-9]{10}"
+              title="Enter a valid 10-digit mobile number"
+              autocomplete="tel"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Create a strong password"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Delivery Address</label>
+          <textarea
+            id="address"
+            name="address"
+            placeholder="Flat/House No., Street, Landmark, City"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit">
+          Create Account <i class="fa-solid fa-user-plus"></i>
+        </button>
+      </form>
+
+      <p class="signin">
+        Already have an account?
+        <a href="{% url 'signin' %}">Sign In</a>
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Your Cart</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="cart-page">
+    <!-- FLOATING LIQUID GLASS CUSTOMER NAVBAR -->
+    <header class="home-header">
+      <div class="home-header-inner">
+        <div class="admin-topbar-left">
+          <a href="{% url 'customer_home' username %}" class="brand">
+            <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+            <span>MealReady</span>
+          </a>
+          <span class="customer-user-pill">
+            <i class="fa-solid fa-user"></i> {{ username }}
+          </span>
+        </div>
+
+        <div class="home-nav-actions">
+          <a href="{% url 'customer_home' username %}" class="home-btn-glass">
+            <i class="fa-solid fa-utensils"></i> Restaurants
+          </a>
+          <a href="{% url 'index' %}" class="home-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- BACK BUTTON BELOW HEADER -->
+    <div class="page-back-row">
+      <a href="{% url 'customer_home' username %}" class="home-btn-glass">
+        <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+      </a>
+    </div>
+
+    <!-- MAIN CART WORKSPACE -->
+    <main class="cart-shell">
+      <!-- LEFT: CART ITEMS -->
+      <section class="cart-items-panel">
+        <div class="cart-panel-header">
+          <div>
+            <h2>Hello {{ username }}, Your Cart</h2>
+            <p class="cart-panel-sub">
+              Review your selected dishes before proceeding to checkout
+            </p>
+          </div>
+        </div>
+
+        {% if cart_items %}
+        <div class="table-wrapper">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Item Image</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for cart_item in cart_items %}
+              <tr>
+                <td>
+                  <img
+                    src="{{ cart_item.item.picture }}"
+                    alt="{{ cart_item.item.name }}"
+                  />
+                </td>
+                <td class="restaurant-name-cell">{{ cart_item.item.name }}</td>
+                <td class="menu-desc-cell">{{ cart_item.item.description }}</td>
+                <td>₹{{ cart_item.item.price }}</td>
+                <td>
+                  <span class="cart-qty-pill">{{ cart_item.quantity }}</span>
+                </td>
+                <td class="menu-price-cell">₹{{ cart_item.total_price }}</td>
+                <td>
+                  <a
+                    class="remove-btn"
+                    href="{% url 'remove_from_cart' cart_item.item.id username %}"
+                  >
+                    <i class="fa-solid fa-trash"></i> Remove
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty-cart-box">
+          <h4>Your Cart is Empty</h4>
+          <p>
+            Add your delicious food items to the cart &amp; enjoy hot doorstep
+            delivery.
+          </p>
+          <a
+            href="{% url 'customer_home' username %}"
+            class="home-btn"
+            style="display: inline-flex;"
+          >
+            <i class="fa-solid fa-utensils"></i> Browse Restaurants
+          </a>
+        </div>
+        {% endif %}
+      </section>
+
+      <!-- RIGHT: LIQUID GLASS ORDER SUMMARY -->
+      <aside class="cart-summary-card">
+        <h3>Order Summary</h3>
+        <p class="cart-panel-sub" style="margin-bottom: 16px;">
+          Instant kitchen dispatch &amp; contactless delivery
+        </p>
+
+        <div class="summary-row">
+          <span>Items Subtotal</span>
+          <strong>₹{{ total_price }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <strong style="color: #15803d;">FREE</strong>
+        </div>
+
+        <div class="summary-total-row">
+          <span>Total Payable</span>
+          <span>₹{{ total_price }}</span>
+        </div>
+
+        <form action="{% url 'checkout' username %}">
+          <button
+            type="submit"
+            class="checkout-cta-btn"
+            {% if not cart_items %}disabled{% endif %}
+          >
+            Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </aside>
+    </main>
+  </body>
+</html>

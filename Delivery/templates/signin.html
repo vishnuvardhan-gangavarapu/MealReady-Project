@@ -1,0 +1,67 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Sign In</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="auth-page">
+    <a href="{% url 'index' %}" class="auth-back-pill">
+      <i class="fa-solid fa-arrow-left"></i> Home
+    </a>
+
+    <div class="auth-container">
+      <div class="auth-brand-header">
+        <div class="auth-logo-badge">
+          <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+        </div>
+        <h3>MealReady</h3>
+        <p class="auth-subtitle">Welcome back! Enter your credentials to continue</p>
+      </div>
+
+      <form method="post" action="{% url 'signin' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit">
+          Sign In <i class="fa-solid fa-right-to-bracket"></i>
+        </button>
+      </form>
+
+      <p class="signup">
+        Don't have an account?
+        <a href="{% url 'signup' %}">Create Account</a>
+      </p>
+    </div>
+  </body>
+</html>

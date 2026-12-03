@@ -1,0 +1,91 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Order Confirmed</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="order-page">
+    <!-- FLOATING LIQUID GLASS CUSTOMER NAVBAR -->
+    <header class="home-header">
+      <div class="home-header-inner">
+        <div class="admin-topbar-left">
+          <a href="{% url 'customer_home' username %}" class="brand">
+            <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+            <span>MealReady</span>
+          </a>
+          <span class="customer-user-pill">
+            <i class="fa-solid fa-user"></i> {{ username }}
+          </span>
+        </div>
+
+        <div class="home-nav-actions">
+          <a href="{% url 'customer_home' username %}" class="home-btn-glass">
+            <i class="fa-solid fa-utensils"></i> Restaurants
+          </a>
+          <a href="{% url 'index' %}" class="home-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN ORDER CONFIRMATION CARD -->
+    <main class="order-shell">
+      <section class="order-glass-card">
+        <div class="order-success-ring">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <span class="order-paid-pill">
+          <i class="fa-solid fa-shield-check"></i> Payment Successful
+        </span>
+
+        <h1>Thank you, <span>{{ username }}</span>!</h1>
+        <p class="order-lead">
+          Your order has been placed successfully! Our partner kitchen is
+          preparing your meal fresh and will dispatch it to your doorstep
+          shortly.
+        </p>
+
+        <!-- 3-STAGE ORDER PROGRESS -->
+        <div class="order-tracker-grid">
+          <div class="tracker-step is-done">
+            <i class="fa-solid fa-receipt"></i>
+            <span>Order Confirmed</span>
+          </div>
+          <div class="tracker-step is-active">
+            <i class="fa-solid fa-fire-burner"></i>
+            <span>Kitchen Preparing</span>
+          </div>
+          <div class="tracker-step">
+            <i class="fa-solid fa-motorcycle"></i>
+            <span>Out for Delivery</span>
+          </div>
+        </div>
+
+        <!-- DELIVERY ADDRESS -->
+        <div class="order-address-panel">
+          <h2>
+            <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i>
+            Delivery Address
+          </h2>
+          <p class="order-address">{{ delivery_address }}</p>
+        </div>
+
+        <div class="order-actions">
+          <a href="{% url 'customer_home' username %}" class="home-btn">
+            <i class="fa-solid fa-house"></i> Back to Home
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

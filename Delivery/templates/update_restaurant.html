@@ -1,0 +1,170 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MealReady | Update {{ restaurant.name }}</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+
+  <body class="update-restaurant-page">
+    <!-- FLOATING LIQUID GLASS ADMIN NAVBAR -->
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <a href="{% url 'index' %}" class="brand">
+          <img src="{% static 'images/logo.png' %}" alt="MealReady Logo" />
+          <span>MealReady</span>
+        </a>
+        <span class="admin-role-pill">Admin Console</span>
+      </div>
+
+      <div class="home-nav-actions">
+        <a href="{% url 'open_show_restaurant' %}" class="home-btn-glass">
+          <i class="fa-solid fa-store"></i> All Restaurants
+        </a>
+        <a href="{% url 'index' %}" class="home-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+    </header>
+
+    <!-- BACK BUTTON BELOW HEADER -->
+    <div class="page-back-row">
+      <a href="{% url 'open_show_restaurant' %}" class="home-btn-glass">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </a>
+    </div>
+
+    <!-- UPDATE RESTAURANT LIQUID GLASS FORM -->
+    <div class="update-container">
+      <div class="form-header-row">
+        <div>
+          <h2>Update Restaurant Info</h2>
+          <p class="form-header-sub">
+            Editing details for <strong>{{ restaurant.name }}</strong>
+          </p>
+        </div>
+      </div>
+
+      <form action="{% url 'update_restaurant' restaurant.id %}" method="post">
+        {% csrf_token %}
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="name">Restaurant Name</label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              value="{{ restaurant.name }}"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="cuisine">Cuisine Type</label>
+            <input
+              id="cuisine"
+              type="text"
+              name="cuisine"
+              value="{{ restaurant.cuisine }}"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="picture">Cover Image URL</label>
+          <input
+            id="picture"
+            type="url"
+            name="picture"
+            value="{{ restaurant.picture }}"
+            required
+          />
+        </div>
+
+        <div
+          id="previewBox"
+          class="image-preview-box"
+          style="{% if restaurant.picture %}display: block;{% endif %}"
+        >
+          <img
+            id="previewImg"
+            src="{{ restaurant.picture }}"
+            alt="{{ restaurant.name }} Preview"
+          />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="rating">Rating (0 – 5)</label>
+            <input
+              id="rating"
+              type="number"
+              min="0"
+              max="5"
+              step="0.1"
+              name="rating"
+              value="{{ restaurant.rating }}"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Contact Mobile (10 digits)</label>
+            <input
+              id="mobile"
+              type="tel"
+              name="mobile"
+              pattern="[0-9]{10}"
+              title="Enter a valid 10-digit mobile number"
+              value="{{ restaurant.mobile }}"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Kitchen Location / Area</label>
+          <input
+            id="location"
+            type="text"
+            name="location"
+            value="{{ restaurant.location }}"
+            required
+          />
+        </div>
+
+        <button type="submit">
+          <i class="fa-solid fa-floppy-disk"></i> Save Changes
+        </button>
+      </form>
+    </div>
+
+    <script>
+      const pictureInput = document.getElementById("picture");
+      const previewBox = document.getElementById("previewBox");
+      const previewImg = document.getElementById("previewImg");
+
+      pictureInput.addEventListener("input", () => {
+        const url = pictureInput.value.trim();
+        if (url.startsWith("http")) {
+          previewImg.src = url;
+          previewBox.style.display = "block";
+        } else {
+          previewBox.style.display = "none";
+        }
+      });
+
+      previewImg.addEventListener("error", () => {
+        previewBox.style.display = "none";
+      });
+    </script>
+  </body>
+</html>
