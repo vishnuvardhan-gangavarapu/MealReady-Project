@@ -3196,3 +3196,265 @@ img {
   flex-wrap: wrap;
 }
 
+/* =========================================================
+19. COMPREHENSIVE MOBILE & RESPONSIVE BREAKPOINTS
+   ========================================================= */
+.table-wrapper {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tablet & Small Laptop (<= 1060px) */
+@media (max-width: 1060px) {
+  .menu-page,
+  .cart-shell,
+  .checkout-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-form-section,
+  .cart-summary-card,
+  .payment-glass-card {
+    position: static;
+  }
+
+  .customer-restaurant-grid,
+  .dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Medium Tablet (<= 980px) */
+@media (max-width: 980px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 32px;
+  }
+
+  .home-hero p {
+    margin-inline: auto;
+  }
+
+  .hero-cta-group,
+  .hero-metrics {
+    justify-content: center;
+  }
+
+  .hero-floating-pill {
+    left: 16px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small Tablet & Large Phone (<= 768px) */
+@media (max-width: 768px) {
+  .nav-links,
+  .admin-role-pill,
+  .customer-user-pill {
+    display: none;
+  }
+
+  .home-header,
+  .admin-topbar {
+    top: 10px;
+    width: calc(100% - 20px);
+    padding: 8px 14px;
+    border-radius: 26px;
+  }
+
+  .home-header-inner {
+    min-height: 54px;
+    padding: 4px 6px;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand span {
+    font-size: 20px;
+  }
+
+  .home-nav-actions {
+    gap: 6px;
+  }
+
+  .home-btn,
+  .home-btn-glass {
+    min-height: 38px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .admin-hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .directory-toolbar,
+  .customer-hero-bar,
+  .restaurant-banner-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .restaurant-search-form,
+  .customer-search-form {
+    flex: 1 1 auto;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* Mobile Phones (<= 600px) */
+@media (max-width: 600px) {
+  .show-restaurant-page,
+  .update-menu-page,
+  .add-restaurant-page,
+  .update-restaurant-page,
+  .customer-home,
+  .customer-menu,
+  .cart-page,
+  .checkout-page,
+  .order-page,
+  .admin-page {
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 44px;
+  }
+
+  .home-hero {
+    width: calc(100% - 24px);
+    padding-top: 28px;
+  }
+
+  .hero-glass-stage img {
+    height: 240px;
+  }
+
+  .hero-floating-pill {
+    position: static;
+    margin-top: 12px;
+  }
+
+  .hero-metrics {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .card {
+    flex: 0 0 265px;
+  }
+
+  .customer-restaurant-grid,
+  .dish-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid-2,
+  .auth-grid-2,
+  .category-checkbox-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .auth-back-pill {
+    position: static;
+    margin-bottom: 14px;
+    align-self: flex-start;
+  }
+
+  /* Stack Search Inputs & Buttons Cleanly on Small Screens */
+  .restaurant-search-form,
+  .customer-search-form,
+  .menu-search-bar form {
+    flex-wrap: wrap;
+  }
+
+  .restaurant-search-form input,
+  .customer-search-form input,
+  .menu-search-bar input {
+    flex: 1 1 100%;
+  }
+
+  .restaurant-search-form button,
+  .customer-search-form button,
+  .menu-search-bar button,
+  .restaurant-search-form .home-btn-glass,
+  .customer-search-form .home-btn-glass,
+  .menu-search-bar .home-btn-glass {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .restaurant-banner-info {
+    align-items: flex-start;
+  }
+
+  .restaurant-banner-thumb {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cust-rest-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .add-cart-form {
+    flex-wrap: wrap;
+  }
+
+  .qty-stepper {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+
+  .add-cart-btn {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .modal-action-row,
+  .order-tracker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-table th:first-child,
+  .checkout-table td:first-child {
+    padding-left: 10px;
+  }
+
+  .checkout-table th,
+  .checkout-table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}
+
+/* Ultra-Compact Phones (<= 380px) */
+@media (max-width: 380px) {
+  .brand span {
+    font-size: 18px;
+  }
+
+  .home-btn,
+  .home-btn-glass {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+}
